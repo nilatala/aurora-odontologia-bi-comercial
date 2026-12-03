@@ -1,0 +1,109 @@
+// ============================================================================
+// PROJETO: Inteligência Comercial & Governança de Metas — Rede Aurora Odontologia
+// FASE: 02 — Atingimento por Faixas, Funil de Orçamentos, Mix e Auditoria
+// AUTORA: Elizabeth Thomaz
+// ============================================================================
+
+
+// ----------------------------------------------------------------------------
+// 01. ATINGIMENTO E FAIXAS
+// ----------------------------------------------------------------------------
+
+// Classificação gerencial por faixas de desempenho (< 90%, 90% a 99%, >= 100%)
+Faixa Atingimento Valor = 
+VAR _Ating = [% Atingimento Valor]
+RETURN
+IF(
+    ISBLANK(_Ating) || _Ating = 0,
+    "Sem meta",
+    SWITCH(
+        TRUE(),
+        _Ating < 0.90, "Abaixo da Meta",
+        _Ating < 1.00, "Em Atenção",
+        "Meta Batida"
+    )
+)
+
+// Contagem dinâmica de filiais que atingiram 100% ou mais da meta
+// (As medidas "Qtd Filiais 90 a 99 Pct" e "Qtd Filiais Abaixo 90 Pct" seguem a mesma estrutura)
+Qtd Filiais Meta Batida = 
+COUNTROWS(
+    FILTER(
+        VALUES(filiais[codigo_filial]), 
+        [% Atingimento Valor] >= 1.00
+    )
+) + 0
+
+// ----------------------------------------------------------------------------
+// 02. FUNIL DE ORÇAMENTOS
+// ----------------------------------------------------------------------------
+
+// Taxa de conversão geral (Orçamentos Aprovados / Orçamentos Gerados)
+Taxa Conversao Orcamentos = 
+DIVIDE([Orcamentos Aprovados], [Orcamentos Gerados])
+
+// Média da rede fixa para linha de referência no gráfico de barras por filial
+Taxa Conversao Media Rede = 
+CALCULATE(
+    [Taxa Conversao Orcamentos], 
+    ALLSELECTED(filiais)
+)
+
+// Desconto médio ponderado pelo valor dos orçamentos (evita distorção de média simples)
+Desconto Medio Ponderado = 
+DIVIDE(
+    SUM(orcamentos[valor_desconto]), 
+    SUM(orcamentos[valor_bruto])
+)
+
+
+// ----------------------------------------------------------------------------
+// 03. MATRIZ GRUPO E SERVIÇO
+// ----------------------------------------------------------------------------
+
+// Participação percentual de cada grupo ou serviço sobre o faturamento total da rede
+Pct Total Rede Servicos = 
+DIVIDE(
+    [Valor Bruto dos Itens], 
+    CALCULATE(
+        [Valor Bruto dos Itens], 
+        ALLSELECTED(grupos_servico), 
+        ALLSELECTED(servicos)
+    )
+)
+
+// Rateio interno (% dentro do grupo): limpa apenas o filtro do serviço mantendo o grupo
+Pct Dentro do Grupo = 
+IF(
+    ISINSCOPE(servicos[servico]), 
+    DIVIDE(
+        [Valor Bruto dos Itens], 
+        CALCULATE(
+            [Valor Bruto dos Itens], 
+            ALLSELECTED(servicos[servico])
+        )
+    ), 
+    IF(NOT ISBLANK([Valor Bruto dos Itens]), 1)
+)
+
+
+// ----------------------------------------------------------------------------
+// 04. GOVERNANÇA E ALERTAS (2026)
+// ----------------------------------------------------------------------------
+
+// Identificação explícita de registros sem meta cadastrada no ano
+Status Meta 2026 = 
+IF(
+    SELECTEDVALUE(tabela_alerta_2026[TemMeta]) = "sem meta", 
+    "sem meta", 
+    "com meta"
+)
+
+// Contagem de cadastros irregulares por categoria na tabela de auditoria
+// (As medidas "Vendedores Sem Meta 2026" e "Filiais Sem Meta 2026" seguem a mesma lógica)
+Profissionais Sem Meta 2026 = 
+CALCULATE(
+    COUNTROWS(tabela_alerta_2026), 
+    tabela_alerta_2026[Tipo] = "Profissional", 
+    tabela_alerta_2026[TemMeta] = "sem meta"
+) + 0
