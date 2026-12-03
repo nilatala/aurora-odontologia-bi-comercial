@@ -32,25 +32,25 @@ O desafio consistiu em projetar e desenvolver uma **solução completa (End-to-E
 ### 🔹 Fase 01 — Visão Executiva de Vendas e Atingimento por Recorte
 - **Página 1 (Visão Geral):** KPIs consolidados de faturamento, volume, atingimento e evolução temporal.
 
-`![Visão Geral](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-01-vendas-e-metas/imagens/pg1_visao_geral.png)`
+![Visão Geral](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-01-vendas-e-metas/imagens/pg1_visao_geral.png)
 
 - **Página 2 (Análise Detalhada):** Navegação dinâmica entre 6 recortes comerciais (Filial, Cidade, Vendedor, Profissional, Grupo e Serviço).
 
-`![Análise Detalhada](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-01-vendas-e-metas/imagens/pg2_analise_detalhada.png)`
+![Análise Detalhada](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-01-vendas-e-metas/imagens/pg2_analise_detalhada.png)
 
 
 ### 🔹 Fase 02 — Conversão, Mix de Serviços e Governança de Metas
 - **Página 3 (Atingimento & Funil de Orçamentos):** Classificação das filiais por faixa de meta, funil dinâmico (*Gerados > Aprovados > Perdidos*) e taxa de conversão comparada à média da rede.
 
-`![Atingimento e Funil](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-02-comercial/imagens/pg3_atingimento_funil.png)`
+![Atingimento e Funil](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-02-comercial/imagens/pg3_atingimento_funil.png)
 
 - **Página 4 (Análise de Grupos e Serviços):** Matriz hierárquica com barras de dados proporcionais, participação sobre o total da rede e rateio interno por grupo.
 
-`![Análise de Grupos e Serviços](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-02-comercial/imagens/pg4_grupos_servicos.png)`
+![Análise de Grupos e Serviços](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-02-comercial/imagens/pg4_grupos_servicos.png)
 
 - **Página 5 (Alerta de Cadastro | Sem Meta 2026):** Painel de auditoria destacando registros sem metas cadastradas e seu impacto financeiro.
 
-`![Alerta de Cadastro](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-02-comercial/imagens/pg5_alerta_sem_meta.png)`
+![Alerta de Cadastro](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-02-comercial/imagens/pg5_alerta_sem_meta.png)
 
 ---
 
