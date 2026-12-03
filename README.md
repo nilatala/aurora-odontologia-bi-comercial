@@ -62,4 +62,5 @@ O desafio consistiu em projetar e desenvolver uma **solução completa (End-to-E
 
 📎 **Projeto desenvolvido no Bootcamp Educadados (2026)**  
 👤 **Desenvolvido por:** Elizabeth Thomaz — *Física, Engenheira de Computação & Analista de Dados*  
+📅 **Data:** Novembro de 2026
 🔗 [LinkedIn](SEU_LINK_AQUI) | [Portfólio GitHub](https://github.com/nilatala)
