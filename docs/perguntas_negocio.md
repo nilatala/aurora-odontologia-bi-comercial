@@ -5,7 +5,7 @@ Este documento consolida o contexto de negócio, as perguntas estratégicas leva
 ---
 
 ## 🔹 Fase 01 — Diagnóstico Comercial: Vendas vs. Metas por Recorte
-**Contexto:** Unificação de três planilhas divergentes em uma fonte única da verdade, apresentando **valor** e **quantidade** lado a lado contra suas respectivas metas em 6 recortes navegáveis, com tratamento explícito de `"sem meta"`.
+**Contexto:** Unificação de três planilhas divergentes em uma fonte única da verdade, apresentando **valor** e **quantidade** lado a lado contra suas respectivas metas em 7 recortes navegáveis, com tratamento explícito de `"sem meta"`.
 
 | # | Pergunta de Aprovação (Setembro/2026) | Critério de Cálculo | Resposta Encontrada |
 | :--- | :--- | :--- | :--- |
