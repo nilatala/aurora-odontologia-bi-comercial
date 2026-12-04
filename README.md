@@ -34,7 +34,7 @@ O desafio consistiu em projetar e desenvolver uma **solução completa (End-to-E
 
 ![Visão Geral](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-01-vendas-e-metas/imagens/pg1_visao_geral.png)
 
-- **Página 2 (Análise Detalhada):** Navegação dinâmica entre 6 recortes comerciais (Filial, Cidade, Vendedor, Profissional, Grupo e Serviço).
+- **Página 2 (Análise Detalhada):** Navegação dinâmica entre 7 recortes comerciais (Filial, Cidade, Vendedor, Profissional, Grupo e Serviço).
 
 ![Análise Detalhada](https://github.com/nilatala/aurora-odontologia-bi-comercial/blob/main/fase-01-vendas-e-metas/imagens/pg2_analise_detalhada.png)
 
